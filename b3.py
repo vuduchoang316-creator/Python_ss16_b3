@@ -94,10 +94,10 @@ def update_diagnosis(patients):
     print("Cập nhật thành công")
 def search_by_disease(patients):
     print("--- TÌM KIẾM TÊN BỆNH NHÂN THEO BỆNH ---")
-    input_diagnosis = input("Nhập từ khóa tên bệnh: ").strip().capitalize()
+    input_diagnosis = input("Nhập từ khóa tên bệnh: ").strip().lower()
     check = False
     for value in patients:
-        if value[3].startswith(input_diagnosis):
+        if input_diagnosis in value[3].lower():
             check = True
             print(f"Mã: {value[0]:<5} | Tên: {value[1]:<20} | Giới tính: {value[2]:<5} | Bệnh: {value[3]}")
             
